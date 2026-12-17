@@ -1,0 +1,8 @@
+opencv-python
+numpy
+pillow
+pytesseract
+python-docx
+customtkinter
+pypdfium2
+matplotlib

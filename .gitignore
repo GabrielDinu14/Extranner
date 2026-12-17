@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+feedback/
+dataset/
+models/
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/extensions.json

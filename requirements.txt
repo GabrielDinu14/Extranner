@@ -1,0 +1,16 @@
+opencv-python
+numpy
+pillow
+pytesseract
+python-docx
+customtkinter
+pypdfium2
+matplotlib
+
+torch
+torchvision
+transformers
+accelerate
+bitsandbytes
+peft
+fonttools

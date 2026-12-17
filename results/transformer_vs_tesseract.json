@@ -1,0 +1,282 @@
+[
+ {
+  "image": "scanned_page",
+  "type": "clean",
+  "system": "Tesseract + Auto",
+  "cer": 0.0,
+  "wer": 0.0,
+  "cer_no_diacritics": 0.0,
+  "time_s": 1.4205853000166826,
+  "text": "Smart Document Scanner\n\nPhotos of documents are often tilted, have shadows,\nreflections or noise and do not allow direct copying\nof the text. Manual data entry is slow and prone to\nerrors. This project proposes a desktop application\nthat automatically detects and corrects the document\nin a photo, enhances the image and extracts the text\n\ninto an editable file.\n\nInput: photos of printed documents, preferably a\nsingle visible page.\n\nOutput: scanned image and recognized text, editable\nand exportable as UTF-8 .txt file."
+ },
+ {
+  "image": "scanned_page",
+  "type": "clean",
+  "system": "Transformer (Qwen3-VL-2B)",
+  "cer": 0.0,
+  "wer": 0.0,
+  "cer_no_diacritics": 0.0,
+  "time_s": 8.67411240004003,
+  "text": "Smart Document Scanner\n\nPhotos of documents are often tilted, have shadows, reflections or noise and do not allow direct copying of the text. Manual data entry is slow and prone to errors. This project proposes a desktop application that automatically detects and corrects the document in a photo, enhances the image and extracts the text into an editable file.\n\nInput: photos of printed documents, preferably a single visible page.\n\nOutput: scanned image and recognized text, editable and exportable as UTF-8 .txt file."
+ },
+ {
+  "image": "ocr2_english_invoice",
+  "type": "clean",
+  "system": "Tesseract + Auto",
+  "cer": 0.0,
+  "wer": 0.0,
+  "cer_no_diacritics": 0.0,
+  "time_s": 1.044285600015428,
+  "text": "Invoice No. 2026-0417\n\nCustomer: Northwind Trading Ltd.\nDate: 17 November 2026\n\n1. Office chairs (x4) ........ 1,240.00\n2. Standing desk (x1) ........ 890.50\n3. Monitor arms (x2) .......... 199.98\n\nSubtotal: 2,330.48\nVAT (19%): 442.79\nTotal due: 2,773.27"
+ },
+ {
+  "image": "ocr2_english_invoice",
+  "type": "clean",
+  "system": "Transformer (Qwen3-VL-2B)",
+  "cer": 0.0199203187250996,
+  "wer": 0.08108108108108109,
+  "cer_no_diacritics": 0.0199203187250996,
+  "time_s": 9.495462200022303,
+  "text": "Invoice No. 2026-0417\n\nCustomer: Northwind Trading Ltd.\nDate: 17 November 2026\n\n1. Office chairs (x4) ....... 1,240.00\n2. Standing desk (x1) ....... 890.50\n3. Monitor arms (x2) ....... 199.98\n\nSubtotal: 2,330.48\nVAT (19%): 442.79\nTotal due: 2,773.27"
+ },
+ {
+  "image": "ocr1_romanian_diacritics",
+  "type": "romanian",
+  "system": "Tesseract + Auto",
+  "cer": 0.004366812227074236,
+  "wer": 0.014492753623188406,
+  "cer_no_diacritics": 0.0,
+  "time_s": 1.2857948000309989,
+  "text": "Sedinta consiliului de administrație\n\nÎn data de 14 martie, membrii consiliului s-au întâlnit\npentru a discuta bugetul anual. Directorul financiar a\nprezentat situația cheltuielilor și a propus reducerea\ncosturilor de întreținere cu 12%. Toți participanții au\nfost de acord că investițiile în echipamente noi sunt\n\nnecesare până la sfârșitul anului.\n\nHotărâre: se aprobă bugetul în valoare de 245.000 lei.\n\nUrmătoarea ședință va avea loc pe 2 aprilie, ora 10:30."
+ },
+ {
+  "image": "ocr1_romanian_diacritics",
+  "type": "romanian",
+  "system": "Transformer (Qwen3-VL-2B)",
+  "cer": 0.002183406113537118,
+  "wer": 0.014492753623188406,
+  "cer_no_diacritics": 0.0,
+  "time_s": 12.504869500000495,
+  "text": "Ședința consiliului de administratie\n\nÎn data de 14 martie, membrii consiliului s-au întâlnit pentru a discuta bugetul anual. Directorul financiar a prezentat situația cheltuielilor și a propus reducerea costurilor de întreținere cu 12%. Toți participanții au fost de acord că investițiile în echipamente noi sunt necesare până la sfârșitul anului.\n\nHotărâre: se aprobă bugetul în valoare de 245.000 lei. Următoarea ședință va avea loc pe 2 aprilie, ora 10:30."
+ },
+ {
+  "image": "ocr3_small_text",
+  "type": "small text",
+  "system": "Tesseract + Auto",
+  "cer": 0.006944444444444444,
+  "wer": 0.03488372093023256,
+  "cer_no_diacritics": 0.001736111111111111,
+  "time_s": 1.2758657000376843,
+  "text": "Sedinta consiliului de administrație\n\nÎn data de 14 martie, membrii consiliului s-au întâlnit\npentru a discuta bugetul anual. Directorul financiar a\nprezentat situația cheltuielilor sia propus reducerea\ncosturilor de întreținere cu 12%. Toți participanții au\nfost de acord că investițiile în echipamente noi sunt\nnecesare până la sfârșitul anului.\n\nHotărâre: se aprobă bugetul în valoare de 245.000 lei.\nUrmătoarea ședință va avea loc pe 2 aprilie, ora 10:30.\n\nInvoice No. 2026-0417\n\nCustomer: Northwind Trading Ltd.\nDate: 17 November 2026\n\n1. Office chairs (x4) ........ 1,240.00"
+ },
+ {
+  "image": "ocr3_small_text",
+  "type": "small text",
+  "system": "Transformer (Qwen3-VL-2B)",
+  "cer": 0.003472222222222222,
+  "wer": 0.023255813953488372,
+  "cer_no_diacritics": 0.001736111111111111,
+  "time_s": 18.01727040001424,
+  "text": "Ședința consiliului de administratie\n\nÎn data de 14 martie, membrii consiliului s-au întâlnit pentru a discuta bugetul anual. Directorul financiar a prezentat situația cheltuielilor și a propus reducerea costurilor de întreținere cu 12%. Toți participanții au fost de acord că investițiile în echipamente noi sunt necesare până la sfârșitul anului.\n\nHotărâre: se aprobă bugetul în valoare de 245.000 lei. Următoarea ședință va avea loc pe 2 aprilie, ora 10:30.\n\nInvoice No. 2026-0417\n\nCustomer: Northwind Trading Ltd.\n\nDate: 17 November 2026\n\n1. Office chairs (x4) ....... 1,240.00"
+ },
+ {
+  "image": "ocr4_uneven_lighting",
+  "type": "uneven light",
+  "system": "Tesseract + Auto",
+  "cer": 0.0,
+  "wer": 0.0,
+  "cer_no_diacritics": 0.0,
+  "time_s": 1.438795099966228,
+  "text": "Invoice No. 2026-0417\n\nCustomer: Northwind Trading Ltd.\nDate: 17 November 2026\n\n1. Office chairs (x4) ........ 1,240.00\n2. Standing desk (x1) ........ 890.50\n3. Monitor arms (x2) .......... 199.98\n\nSubtotal: 2,330.48\nVAT (19%): 442.79\nTotal due: 2,773.27"
+ },
+ {
+  "image": "ocr4_uneven_lighting",
+  "type": "uneven light",
+  "system": "Transformer (Qwen3-VL-2B)",
+  "cer": 0.0199203187250996,
+  "wer": 0.08108108108108109,
+  "cer_no_diacritics": 0.0199203187250996,
+  "time_s": 11.204459000029601,
+  "text": "Invoice No. 2026-0417\n\nCustomer: Northwind Trading Ltd.\nDate: 17 November 2026\n\n1. Office chairs (x4) ....... 1,240.00\n2. Standing desk (x1) ....... 890.50\n3. Monitor arms (x2) ....... 199.98\n\nSubtotal: 2,330.48\nVAT (19%): 442.79\nTotal due: 2,773.27"
+ },
+ {
+  "image": "ocr5_noise",
+  "type": "noise",
+  "system": "Tesseract + Auto",
+  "cer": 0.004366812227074236,
+  "wer": 0.014492753623188406,
+  "cer_no_diacritics": 0.0,
+  "time_s": 1.7353432000381872,
+  "text": "Sedinta consiliului de administrație\n\nÎn data de 14 martie, membrii consiliului s-au întâlnit\npentru a discuta bugetul anual. Directorul financiar a\nprezentat situația cheltuielilor și a propus reducerea\n\ncosturilor de întreținere cu 12%. Toți participanții au\nfost de acord că investițiile în echipamente noi sunt\n\nnecesare până la sfârșitul anului.\n\nHotărâre: se aprobă bugetul în valoare de 245.000 lei.\nUrmătoarea ședință va avea loc pe 2 aprilie, ora 10:30."
+ },
+ {
+  "image": "ocr5_noise",
+  "type": "noise",
+  "system": "Transformer (Qwen3-VL-2B)",
+  "cer": 0.002183406113537118,
+  "wer": 0.014492753623188406,
+  "cer_no_diacritics": 0.0,
+  "time_s": 15.304135700047482,
+  "text": "Ședința consiliului de administratie\n\nÎn data de 14 martie, membrii consiliului s-au întâlnit pentru a discuta bugetul anual. Directorul financiar a prezentat situația cheltuielilor și a propus reducerea costurilor de întreținere cu 12%. Toți participanții au fost de acord că investițiile în echipamente noi sunt necesare până la sfârșitul anului.\n\nHotărâre: se aprobă bugetul în valoare de 245.000 lei. Următoarea ședință va avea loc pe 2 aprilie, ora 10:30."
+ },
+ {
+  "image": "document_photo",
+  "type": "photo",
+  "system": "Tesseract + Auto",
+  "cer": 0.0,
+  "wer": 0.0,
+  "cer_no_diacritics": 0.0,
+  "time_s": 1.8671837999718264,
+  "text": "Smart Document Scanner\n\nPhotos of documents are often tilted, have shadows,\nreflections or noise and do not allow direct copying\nof the text. Manual data entry is slow and prone to\nerrors. This project proposes a desktop application\nthat automatically detects and corrects the document\nin a photo, enhances the image and extracts the text\ninto an editable file.\n\nInput: photos of printed documents, preferably a\nsingle visible page.\n\nOutput: scanned image and recognized text, editable\nand exportable as UTF-8 .txt file."
+ },
+ {
+  "image": "document_photo",
+  "type": "photo",
+  "system": "Transformer (Qwen3-VL-2B)",
+  "cer": 0.0,
+  "wer": 0.0,
+  "cer_no_diacritics": 0.0,
+  "time_s": 8.641575699963141,
+  "text": "Smart Document Scanner\n\nPhotos of documents are often tilted, have shadows, reflections or noise and do not allow direct copying of the text. Manual data entry is slow and prone to errors. This project proposes a desktop application that automatically detects and corrects the document in a photo, enhances the image and extracts the text into an editable file.\n\nInput: photos of printed documents, preferably a single visible page.\n\nOutput: scanned image and recognized text, editable and exportable as UTF-8 .txt file."
+ },
+ {
+  "image": "ocr6_unprocessed_photo",
+  "type": "photo",
+  "system": "Tesseract + Auto",
+  "cer": 0.0,
+  "wer": 0.0,
+  "cer_no_diacritics": 0.0,
+  "time_s": 1.445300099963788,
+  "text": "Invoice No. 2026-0417\n\nCustomer: Northwind Trading Ltd.\nDate: 17 November 2026\n\n1. Office chairs (x4) ........ 1,240.00\n2. Standing desk (x1) ........ 890.50\n3. Monitor arms (x2) .......... 199.98\n\nSubtotal: 2,330.48\nVAT (19%): 442.79\nTotal due: 2,773.27"
+ },
+ {
+  "image": "ocr6_unprocessed_photo",
+  "type": "photo",
+  "system": "Transformer (Qwen3-VL-2B)",
+  "cer": 0.01195219123505976,
+  "wer": 0.08108108108108109,
+  "cer_no_diacritics": 0.01195219123505976,
+  "time_s": 10.490535499993712,
+  "text": "Invoice No. 2026-0417\nCustomer: Northwind Trading Ltd.\nDate: 17 November 2026\n1. Office chairs (x4) ......... 1,240.00\n2. Standing desk (x1) ......... 890.50\n3. Monitor arms (x2) ......... 199.98\nSubtotal: 2,330.48\nVAT (19%): 442.79\nTotal due: 2,773.27"
+ },
+ {
+  "image": "det1_clear",
+  "type": "photo",
+  "system": "Tesseract + Auto",
+  "cer": 0.0,
+  "wer": 0.0,
+  "cer_no_diacritics": 0.0,
+  "time_s": 1.7634269999689423,
+  "text": "Ședința consiliului de administrație\n\nÎn data de 14 martie, membrii consiliului s-au întâlnit\npentru a discuta bugetul anual. Directorul financiar a\nprezentat situația cheltuielilor și a propus reducerea\n\ncosturilor de întreținere cu 12%. Toți participanții au\nfost de acord că investițiile în echipamente noi sunt\n\nnecesare până la sfârșitul anului.\n\nHotărâre: se aprobă bugetul în valoare de 245.000 lei.\nUrmătoarea ședință va avea loc pe 2 aprilie, ora 10:30."
+ },
+ {
+  "image": "det1_clear",
+  "type": "photo",
+  "system": "Transformer (Qwen3-VL-2B)",
+  "cer": 0.002183406113537118,
+  "wer": 0.014492753623188406,
+  "cer_no_diacritics": 0.0,
+  "time_s": 14.909450599981938,
+  "text": "Ședința consiliului de administrăție\n\nÎn data de 14 martie, membrii consiliului s-au întâlnit pentru a discuta bugetul anual. Directorul financiar a prezentat situația cheltuielilor și a propus reducerea costurilor de întreținere cu 12%. Toți participanții au fost de acord că investițiile în echipamente noi sunt necesare până la sfârșitul anului.\n\nHotărâre: se aprobă bugetul în valoare de 245.000 lei. Următoarea ședință va avea loc pe 2 aprilie, ora 10:30."
+ },
+ {
+  "image": "det2_tilted",
+  "type": "photo",
+  "system": "Tesseract + Auto",
+  "cer": 0.0,
+  "wer": 0.0,
+  "cer_no_diacritics": 0.0,
+  "time_s": 1.3553322000079788,
+  "text": "Invoice No. 2026-0417\n\nCustomer: Northwind Trading Ltd.\nDate: 17 November 2026\n\n1. Office chairs (x4) ........ 1,240.00\n2. Standing desk (x1) ........ 890.50\n3. Monitor arms (x2) .......... 199.98\n\nSubtotal: 2,330.48\nVAT (19%): 442.79\nTotal due: 2,773.27"
+ },
+ {
+  "image": "det2_tilted",
+  "type": "photo",
+  "system": "Transformer (Qwen3-VL-2B)",
+  "cer": 0.01195219123505976,
+  "wer": 0.08108108108108109,
+  "cer_no_diacritics": 0.01195219123505976,
+  "time_s": 10.942523000005167,
+  "text": "Invoice No. 2026-0417\nCustomer: Northwind Trading Ltd.\nDate: 17 November 2026\n1. Office chairs (x4) ......... 1,240.00\n2. Standing desk (x1) ......... 890.50\n3. Monitor arms (x2) ........... 199.98\nSubtotal: 2,330.48\nVAT (19%): 442.79\nTotal due: 2,773.27"
+ },
+ {
+  "image": "det3_light_background",
+  "type": "photo",
+  "system": "Tesseract + Auto",
+  "cer": 0.004366812227074236,
+  "wer": 0.014492753623188406,
+  "cer_no_diacritics": 0.0,
+  "time_s": 1.3264345999923535,
+  "text": "Sedinta consiliului de administrație\n\nÎn data de 14 martie, membrii consiliului s-au întâlnit\npentru a discuta bugetul anual. Directorul financiar a\nprezentat situația cheltuielilor și a propus reducerea\ncosturilor de întreținere cu 12%. Toți participanții au\nfost de acord că investițiile în echipamente noi sunt\nnecesare până la sfârșitul anului.\n\nHotărâre: se aprobă bugetul în valoare de 245.000 lei.\nUrmătoarea ședință va avea loc pe 2 aprilie, ora 10:30."
+ },
+ {
+  "image": "det3_light_background",
+  "type": "photo",
+  "system": "Transformer (Qwen3-VL-2B)",
+  "cer": 0.015283842794759825,
+  "wer": 0.043478260869565216,
+  "cer_no_diacritics": 0.013100436681222707,
+  "time_s": 14.341605499968864,
+  "text": "Ședința consiliului de administratie\nÎn data de 14 martie, membrii consiliului s-au întâlnit pentru a discuta bugetul anual. Directorul financiar a prezentat situația cheltuielilor și a propus reducerea costurilor de întreinere cu 12%. Toți participanții au fost de acord că investițiile în echipamente noi sunt nevoie până la sfârșitul anului.\n\nHotărâre: se aprobă bugetul în valoare de 245.000 lei. Următoarea ședință va avea loc pe 2 aprilie, ora 10:30."
+ },
+ {
+  "image": "det4_cluttered_background",
+  "type": "photo",
+  "system": "Tesseract + Auto",
+  "cer": 0.0,
+  "wer": 0.0,
+  "cer_no_diacritics": 0.0,
+  "time_s": 1.3601746000349522,
+  "text": "Invoice No. 2026-0417\n\nCustomer: Northwind Trading Ltd.\nDate: 17 November 2026\n\n1. Office chairs (x4) ........ 1,240.00\n2. Standing desk (x1) ........ 890.50\n3. Monitor arms (x2) .......... 199.98\n\nSubtotal: 2,330.48\nVAT (19%): 442.79\nTotal due: 2,773.27"
+ },
+ {
+  "image": "det4_cluttered_background",
+  "type": "photo",
+  "system": "Transformer (Qwen3-VL-2B)",
+  "cer": 0.01195219123505976,
+  "wer": 0.08108108108108109,
+  "cer_no_diacritics": 0.01195219123505976,
+  "time_s": 10.815819500014186,
+  "text": "Invoice No. 2026-0417\nCustomer: Northwind Trading Ltd.\nDate: 17 November 2026\n1. Office chairs (x4) ......... 1,240.00\n2. Standing desk (x1) ......... 890.50\n3. Monitor arms (x2) ......... 199.98\nSubtotal: 2,330.48\nVAT (19%): 442.79\nTotal due: 2,773.27"
+ },
+ {
+  "image": "det5_shadow",
+  "type": "photo",
+  "system": "Tesseract + Auto",
+  "cer": 0.004366812227074236,
+  "wer": 0.028985507246376812,
+  "cer_no_diacritics": 0.0,
+  "time_s": 1.4684039000421762,
+  "text": "Ședința consiliului de administratie\n\nÎn data de 14 martie, membrii consiliului s-au întâlnit\npentru a discuta bugetul anual. Directorul financiar a\nprezentat situația cheltuielilor și a propus reducerea\ncosturilor de întreținere cu 12%. Toti participanții au\nfost de acord că investițiile în echipamente noi sunt\nnecesare până la sfârșitul anului.\n\nHotărâre: se aprobă bugetul în valoare de 245.000 lei.\nUrmătoarea ședință va avea loc pe 2 aprilie, ora 10:30."
+ },
+ {
+  "image": "det5_shadow",
+  "type": "photo",
+  "system": "Transformer (Qwen3-VL-2B)",
+  "cer": 0.002183406113537118,
+  "wer": 0.014492753623188406,
+  "cer_no_diacritics": 0.0,
+  "time_s": 14.567463500017766,
+  "text": "Ședința consiliului de administratie\n\nÎn data de 14 martie, membrii consiliului s-au întâlnit pentru a discuta bugetul anual. Directorul financiar a prezentat situația cheltuielilor și a propus reducerea costurilor de întreținere cu 12%. Toți participanții au fost de acord că investițiile în echipamente noi sunt necesare până la sfârșitul anului.\n\nHotărâre: se aprobă bugetul în valoare de 245.000 lei. Următoarea ședință va avea loc pe 2 aprilie, ora 10:30."
+ },
+ {
+  "image": "det6_cut_corner",
+  "type": "photo",
+  "system": "Tesseract + Auto",
+  "cer": 0.11952191235059761,
+  "wer": 0.10810810810810811,
+  "cer_no_diacritics": 0.11952191235059761,
+  "time_s": 0.9457885000156239,
+  "text": "Customer: Northwind Trading Ltd.\nDate: 17 November 2026\n\n1. Office chairs (x4)\n\nGa 1,240.00\n2. Standing desk (x1) ........ 890.50\n3. Monitor arms (x2) .......... 199.98\n\nSubtotal: 2,330.48\nVAT (19%): 442.79\nTotal due: 2,773.27"
+ },
+ {
+  "image": "det6_cut_corner",
+  "type": "photo",
+  "system": "Transformer (Qwen3-VL-2B)",
+  "cer": 0.10756972111553785,
+  "wer": 0.16216216216216217,
+  "cer_no_diacritics": 0.10756972111553785,
+  "time_s": 8.86863209999865,
+  "text": "Customer: Northwind Trading Ltd.\nDate: 17 November 2026\n\n1. Office chairs (x4) ....... 1,240.00\n2. Standing desk (x1) ....... 890.50\n3. Monitor arms (x2) ....... 199.98\n\nSubtotal: 2,330.48\nVAT (19%): 442.79\nTotal due: 2,773.27"
+ }
+]

@@ -8,13 +8,14 @@ import unicodedata
 import cv2
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import ocr
 import page_detection
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 GT = os.path.join(HERE, "ground_truth")
-DATA = os.path.join(HERE, "..", "test_data")
+DATA = os.path.join(HERE, "test_data")
+RESULTS = os.path.join(HERE, "results")
 
 
 def levenshtein(a, b):
@@ -57,13 +58,9 @@ def jaccard(poly_a, poly_b, shape):
     return np.logical_and(mask_a, mask_b).sum() / union if union else 0.0
 
 
-def binarize_adaptive(image):
-    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-
-    return cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 31, 15)
-
-
-VARIANTS = {"none": lambda img: img, "otsu": ocr.binarize_otsu, "adaptive": binarize_adaptive}
+binarize_adaptive = ocr.binarize_adaptive
+VARIANTS = {"none": lambda img: img, "otsu": ocr.binarize_otsu, "adaptive": binarize_adaptive,
+            "auto": None}  # auto = try all and keep the most confident result
 
 
 def read_gt(name):
@@ -72,7 +69,7 @@ def read_gt(name):
 
 
 def find(name):
-    for ext in (".png", ".jpg"):
+    for ext in (".png", ".jpg", ".jpeg"):
         path = os.path.join(DATA, name + ext)
         if os.path.exists(path):
             return path
@@ -83,6 +80,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--lang", default="eng")
     args = parser.parse_args()
+    ocr.check_tesseract()
     results = {"lang": args.lang}
 
     with open(os.path.join(GT, "corners.json")) as f:
@@ -97,14 +95,15 @@ def main():
         if r["candidates"]:
             hull = cv2.convexHull(r["candidates"][0]).reshape(-1, 2) / r["ratio"]
             iou = jaccard(hull, gt_poly, shape)
+            iou_corners = jaccard(r["corners"], gt_poly, shape)
         else:
-            iou = 0.0
+            iou = iou_corners = 0.0
         h, w = shape
         full_frame = jaccard([[0, 0], [w, 0], [w, h], [0, h]], gt_poly, shape)
-        det.append({"image": name, "found": bool(r["candidates"]), "iou": iou,
+        det.append({"image": name, "found": bool(r["candidates"]), "method": r["method"], "iou": iou, "iou_corners": iou_corners,
                     "iou_full_frame": full_frame, "time_ms": elapsed * 1000})
-        print(f"[det] {name:28s} found={bool(r['candidates'])!s:5s} IoU={iou:.3f} "
-              f"full-frame={full_frame:.3f} {elapsed * 1000:.0f} ms")
+        print(f"[det] {name:28s} {r['method']:21s} found={bool(r['candidates'])!s:5s} IoU={iou:.3f} "
+              f"corners IoU={iou_corners:.3f} full-frame={full_frame:.3f} {elapsed * 1000:.0f} ms")
     results["detection"] = det
 
     rows = []
@@ -114,12 +113,17 @@ def main():
         ref = read_gt(name)
         for variant, fn in VARIANTS.items():
             start = time.perf_counter()
-            hyp = ocr.extract_text(fn(image), args.lang)
+            if fn is None:
+                hyp, chosen = ocr.extract_text_auto(image, args.lang)[:2]
+                variant_name = f"auto->{chosen}"
+            else:
+                hyp = ocr.extract_text(fn(image), args.lang)
+                variant_name = variant
             elapsed = time.perf_counter() - start
-            row = {"image": name, "variant": variant, "cer": cer(ref, hyp), "wer": wer(ref, hyp),
+            row = {"image": name, "variant": variant_name, "cer": cer(ref, hyp), "wer": wer(ref, hyp),
                    "cer_no_diacritics": cer(strip_diacritics(ref), strip_diacritics(hyp)), "time_s": elapsed}
             rows.append(row)
-            print(f"[ocr] {name:28s} {variant:9s} CER={row['cer']:.3f} WER={row['wer']:.3f} "
+            print(f"[ocr] {name:28s} {variant_name:15s} CER={row['cer']:.3f} WER={row['wer']:.3f} "
                   f"CER(no diacr.)={row['cer_no_diacritics']:.3f} {elapsed:.2f}s")
     results["ocr"] = rows
 
@@ -134,17 +138,22 @@ def main():
         corrected = ocr.extract_text(warped, args.lang)
         corrected_otsu = ocr.extract_text(ocr.binarize_otsu(warped), args.lang)
         corrected_adaptive = ocr.extract_text(binarize_adaptive(warped), args.lang)
+        detected = page_detection.process_image(image)["page"]  # only the main page, straightened
+        auto, chosen = ocr.extract_text_auto(detected, args.lang)[:2] if detected is not None else ("", "-")
         row = {"image": name,
                "cer_raw": cer(ref, raw), "wer_raw": wer(ref, raw),
                "cer_warp": cer(ref, corrected), "wer_warp": wer(ref, corrected),
                "cer_warp_otsu": cer(ref, corrected_otsu), "wer_warp_otsu": wer(ref, corrected_otsu),
-               "cer_warp_adaptive": cer(ref, corrected_adaptive), "wer_warp_adaptive": wer(ref, corrected_adaptive)}
+               "cer_warp_adaptive": cer(ref, corrected_adaptive), "wer_warp_adaptive": wer(ref, corrected_adaptive),
+               "cer_auto": cer(ref, auto), "wer_auto": wer(ref, auto), "auto_variant": chosen}
         photos.append(row)
         print(f"[photo] {name:26s} raw CER={row['cer_raw']:.3f}  warp CER={row['cer_warp']:.3f}  "
-              f"warp+otsu CER={row['cer_warp_otsu']:.3f}  warp+adaptive CER={row['cer_warp_adaptive']:.3f}")
+              f"warp+otsu CER={row['cer_warp_otsu']:.3f}  warp+adaptive CER={row['cer_warp_adaptive']:.3f}  "
+              f"FULL AUTO (detect+warp+{chosen}) CER={row['cer_auto']:.3f}")
     results["photos"] = photos
 
-    out = os.path.join(HERE, f"results_{args.lang.replace('+', '_')}.json")
+    os.makedirs(RESULTS, exist_ok=True)
+    out = os.path.join(RESULTS, f"results_{args.lang.replace('+', '_')}.json")
     with open(out, "w") as f:
         json.dump(results, f, indent=1)
     print("Saved:", out)
